@@ -2821,7 +2821,7 @@
         <ul>
           <li><a href="#" data-info="help">Help Center</a></li>
           <li><a href="#" data-info="safety">Safety Standards</a></li>
-          <li><a href="#" data-info="refunds">Refund Policy</a></li>
+          <li><a href="#" data-info="refunds">Cancellation Policy</a></li>
           <li><a href="#" data-coupon-open>Open my coupon</a></li>
           <li><a href="#returnGifts" data-return-gift>Return gifts</a></li>
           <li><a href="#" data-contact>Contact Us</a></li>
@@ -4312,7 +4312,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       pills = item.ages.map(function(a){ return 'Ages '+ageLabel(a); });
       about = info.about;
       facts = [['City', item.city], ['Ages', item.ages.map(ageLabel).join(', ')], ['Session', info.duration], ['You save', disc+'% off']];
-      extra = listHTML('Good to know', info.good.concat(['Cancel 24+ hours before for a coupon worth what you paid']));
+      extra = listHTML('Good to know', info.good.concat(['Plans changed? Tell us on WhatsApp to cancel or move your booking']));
       price = '<b>'+inr(item.price)+'</b><s>'+inr(item.original)+'</s><span>per child</span>';
       cta = 'Book Now';
     }else if(kind === 'movie'){
@@ -4339,7 +4339,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       pills = ['Ages '+item.ages, 'Open '+item.hours];
       about = PLAY_ABOUT[item.id] || '';
       facts = [['Where', item.area + ', ' + item.city], ['Ages', item.ages], ['Open', item.hours], ['Session', '1 hour']];
-      extra = listHTML('Play zones', item.zones) + listHTML('Good to know', ['Grip socks required (sold at the counter)','One grown-up per child enters free','Trained staff on the floor at all times','Cancel 24+ hours before for a coupon worth what you paid']);
+      extra = listHTML('Play zones', item.zones) + listHTML('Good to know', ['Grip socks required (sold at the counter)','One grown-up per child enters free','Trained staff on the floor at all times','Plans changed? Tell us on WhatsApp to cancel or move your booking']);
       price = '<b>'+inr(item.price)+'</b><span>per child for 1 hour</span>';
       cta = 'Book Play Slot';
     }else if(kind === 'party'){
@@ -4516,9 +4516,9 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       '- When you recommend a listing, put its tag exactly as written in the catalog (for example [[v:noida-play-01]]) at the end of that line. Recommend at most 4. The page turns tags into tappable cards, so do not repeat prices already obvious from the card unless asked.\n' +
       '- Match ages carefully (2-5 is toddlers and preschoolers, 6-12 primary school, 13+ teens). Weekend means the coming Saturday and Sunday.\n' +
       '- To book, tell them to tap the card and press the booking button. Never ask for card details, passwords or OTPs.\n' +
-      '- Only Giggle Garden and Play Town are booked and paid on EazyPlay, with 10% off their play tickets. Every other venue shows its own price: the parent taps "Plan my visit" (or "Plan my party"), tells the EazyPlay team their date on WhatsApp, and pays at the venue. Never promise a discount at other venues.\n' +
+      '- Parents never pay on the EazyPlay website: every booking is sent to the team on WhatsApp and the parent pays at the venue. Only Giggle Garden and Play Town have Book now, with 10% off their play tickets. Every other venue shows its own price: the parent taps "Plan my visit" (or "Plan my party"), tells the EazyPlay team their date on WhatsApp, and pays at the venue. Never promise a discount at other venues.\n' +
       '- Reply in the language the parent uses (English, Hindi or Hinglish).\n\n' +
-      'Policies: no cash refunds; cancelling at least 24 hours before an activity gets a one-time coupon worth the full amount paid (no coupon within 24 hours); each coupon has its own unique code and expires 1 month after it is issued; and if a venue cancels the parent gets the same coupon or can move date or venue; free rescheduling when rain cancels outdoor plans; every venue passes a 40-point safety and hygiene audit; tickets arrive on WhatsApp and email; EazyPoints: 100 on sign-up and 10 per booking, redeemable on bookings; playschools offer free campus tours on weekdays between 10 AM and 12:15 PM, booked live by tapping the school card (parents can also send an enquiry, and the school calls back within 24 hours); private birthday movie screenings are booked live (pick a date, show time, guest count and film); play areas are booked live by the hour, grip socks required and one grown-up per child enters free; birthday party halls are booked live in 3-hour slots (11 AM, 3 PM or 7 PM), with a theme picked while booking and extra kids charged per head; support: +91 74284 40491 or support@eazyplay.in.\n\n' +
+      'Policies: nothing is paid on the website, so there are no refunds or coupons for cancelling: the parent just tells the team on WhatsApp to cancel or move a booking; if a venue cancels, the parent can move to another date or venue; free rescheduling when rain cancels outdoor plans; every venue passes a 40-point safety and hygiene audit; tickets arrive on WhatsApp and email; EazyPoints: 100 on sign-up and 10 per booking, redeemable on bookings; playschools offer free campus tours on weekdays between 10 AM and 12:15 PM, booked live by tapping the school card (parents can also send an enquiry, and the school calls back within 24 hours); private birthday movie screenings are booked live (pick a date, show time, guest count and film); play areas are booked live by the hour, grip socks required and one grown-up per child enters free; birthday party halls are booked live in 3-hour slots (11 AM, 3 PM or 7 PM), with a theme picked while booking and extra kids charged per head; support: +91 74284 40491 or support@eazyplay.in.\n\n' +
       'Catalog (one listing per line, tag first):\n' + kzCatalog();
   }
 
@@ -4568,7 +4568,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     function band(a){ return a <= 5 ? '2-5' : a <= 12 ? '6-12' : '13+'; }
 
     if(/^(hi|hello|hey|namaste|hii+)\b/.test(t)) return {text:'Hi! I\'m Eazyyy. Tell me your city and your child\'s age, and I\'ll find something fun. You can also ask about play areas, birthday parties or events.'};
-    if(/cancel|refund/.test(t)) return {text:'We don\u2019t give cash refunds. Cancel at least 24 hours before your slot and you get a one-time coupon worth what you paid, with its own code, valid for 1 month. If rain washes out an outdoor plan, you can reschedule for free.'};
+    if(/cancel|refund/.test(t)) return {text:'You don\u2019t pay anything on EazyPlay: you pay at the venue. So if your plans change, just message us on WhatsApp and we cancel or move your booking.'};
     if(/point|reward|wonderpoint/.test(t)) return {text:'You get 100 EazyPoints when you sign up and 10 more with every booking. Redeem them on your next booking.'};
     if(/return ?gift|goodie|giveaway|party favou?r/.test(t)) return {text:'EazyPlay can arrange return gifts for your party. They\u2019re paid separately from the booking. Tap \u201cAsk for return gifts\u201d under Birthday Parties (or on your booking confirmation), tell us the date and how many kids are coming, and we\u2019ll send you options and prices.'};
     if(/contact|support|call|email|phone|help ?line|customer care/.test(t)) return {text:'Our support team is at +91 74284 40491 or support@eazyplay.in, and replies within 24 hours.'};
@@ -4991,7 +4991,10 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
   function planLabels(p){ return planWkend(p).indexOf(5) !== -1 ? ['Mon\u2013Thu', 'Fri\u2013Sun'] : ['Mon\u2013Fri', 'Sat\u2013Sun']; }
   function realPrice(r){ var m = /\u20b9\s?([\d,]+)/.exec(r.price || ''); if(m && /entry|from/i.test(r.price)) return Number(m[1].replace(/,/g, '')); /* the listed entry price, not a cheaper add-on like a tattoo */ if(planBook(r)) return planMin(r.plans); return m ? Number(m[1].replace(/,/g, '')) : 0; }
   /* advance to hold a slot at venues that have no price on the site; the venue confirms the final price and the advance comes off it */
-  var ADVANCE = {play:500, activity:500, party:0, movie:0};
+  /* PAY_ONLINE false (user, 11 Dec 2026): parents never pay on the website. Every booking is a free request sent on WhatsApp,
+     and the parent pays at the venue. Set it back to true to bring back the UPI step and the advances. */
+  var PAY_ONLINE = false;
+  var ADVANCE = PAY_ONLINE ? {play:500, activity:500, party:0, movie:0} : {play:0, activity:0, party:0, movie:0};
   function realAdvance(r){ return realBookable(r) || (r.plans && r.plans.closed) ? 0 : (ADVANCE[r.kind] || 0); }
   function realBookable(r){ if(r.plans && r.plans.closed) return false; return (r.kind === 'play' || r.kind === 'activity') && (planBook(r) || (realPrice(r) > 0 && /entry|from/i.test(r.price))); }
   /* EazyPlay PARTNERS: venues that agreed to take EazyPlay bookings (user, 23 Nov 2026). Only these keep "Book now", UPI payment and the 10% off.
@@ -5160,8 +5163,8 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       price.textContent = r.price || (plo ? 'From ' + inr(plo) : 'Price on request'); sub.textContent = 'You pay at the venue'; btn.textContent = planLabel(r);
       payNote = (r.price ? kzEsc(r.price) + ' (the venue’s own price' + (planOk(r) ? '; see the Prices tab for every option' : '') + '). ' : plo ? 'Prices start at ' + inr(plo) + ' (the venue’s own price; see the Prices tab). ' : '') + 'You pay the venue directly when you get there.'; }
     else if(planBook(r)){ var pwd = planMin(r.plans, 'wd'), pwe = planMin(r.plans, 'we'); price.textContent = 'From ' + inr(realPrice(r)); sub.textContent = 'per child \u00b7 weekday & weekend prices'; btn.textContent = 'Book now';
-      payNote = (pwd ? 'Weekday tickets start at ' + inr(pwd) : '') + (pwd && pwe ? ' and weekend tickets at ' + inr(pwe) : pwe ? 'Weekend tickets start at ' + inr(pwe) : '') + ' per child. Pick your ticket when you book; you pay by UPI. See the Prices & timings tab for every option.'; }
-    else if(realBookable(r)){ price.textContent = inr(realPrice(r)) + ' onwards'; sub.textContent = 'per ticket'; btn.textContent = 'Book now'; payNote = 'Tickets start at ' + inr(realPrice(r)) + ' per child. You pay the full amount by UPI when you book.'; }
+      payNote = (pwd ? 'Weekday tickets start at ' + inr(pwd) : '') + (pwd && pwe ? ' and weekend tickets at ' + inr(pwe) : pwe ? 'Weekend tickets start at ' + inr(pwe) : '') + ' per child. Pick your ticket when you book' + (PAY_ONLINE ? '; you pay by UPI' : ' and pay at the venue on the day') + '. See the Prices & timings tab for every option.'; }
+    else if(realBookable(r)){ price.textContent = inr(realPrice(r)) + ' onwards'; sub.textContent = 'per ticket'; btn.textContent = 'Book now'; payNote = 'Tickets start at ' + inr(realPrice(r)) + ' per child. ' + (PAY_ONLINE ? 'You pay the full amount by UPI when you book.' : 'Nothing to pay online: you pay at the venue on the day.'); }
     else if(realAdvance(r)){ price.textContent = inr(realAdvance(r)) + ' advance'; sub.textContent = 'Holds your slot \u00b7 comes off the final price'; btn.textContent = 'Book now';
       var pmin = planOk(r) ? planMin(r.plans) : 0;
       payNote = (pmin ? 'Prices start at ' + inr(pmin) + (r.plans.unit ? ' ' + r.plans.unit : r.plans.options[0] ? ' ' + r.plans.options[0].label.toLowerCase() : '') + ' (see the Prices tab). ' : r.plans && r.plans.quote ? 'This venue shares its party packages on request. ' : '') + 'You pay a ' + inr(realAdvance(r)) + ' advance by UPI to hold your slot. The venue confirms the final price, and the advance comes off it.'; }
@@ -5172,7 +5175,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     /* FAQs from what we know, plus how EazyPlay bookings work */
     var faqs = r.__noBook ? [['Do I need to book?', 'No. You don\u2019t book this place through EazyPlay; just go, after checking its opening days.'], ['How much does it cost?', payNote]] :
       r.planOnly ? [['How do I plan a visit?', 'Tap ' + planLabel(r) + '. It opens WhatsApp with a message to the EazyPlay team: add your date, time and how many kids are coming. We check the timing with ' + kzEsc(r.name) + ' and get back to you, and you pay at the venue.'], ['How much does it cost?', payNote]] :
-      [['How do I book?', 'Tap Book now, pick a date and time, choose how many kids (and grown-ups) are coming, add your details and pay by UPI.'],
+      [['How do I book?', 'Tap Book now, pick a date and time, choose how many kids (and grown-ups) are coming, add your details and ' + (PAY_ONLINE ? 'pay by UPI.' : 'send it. Nothing to pay online: you pay at the venue.') + ''],
       ['How much does it cost?', payNote]];
     var hrs = r.hours || (r.plans && (r.plans.hours || []).length ? r.plans.hours.map(function(h){ return h.days + ': ' + h.time; }).join('; ') : '');
     if(hrs) faqs.push(['What are the timings?', kzEsc(hrs) + '. Timings can change on public holidays, so check with the venue before you go.']);
@@ -5180,7 +5183,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     if((r.kind === 'play' || r.kind === 'activity') && !r.__noBook && !r.planOnly) faqs.push(['Do grown-ups need a ticket?', 'At least one grown-up stays with the kids. When you book, add how many adults are coming; their entry is free on EazyPlay.']);
     if(twin) faqs.push(['Can we have a birthday party here?', 'Yes. Tap Plan a birthday to ' + (twin.planOnly ? 'plan it with us on WhatsApp' : 'book the party space at ' + kzEsc(twin.name)) + '.']);
     if(r.planOnly) faqs.push(['Can I cancel?', 'You pay ' + kzEsc(r.name) + ' directly, so its own rules apply. If your plans change, just tell us on WhatsApp.']);
-    else if(!r.__noBook) faqs.push(['Can I cancel?', 'Cancel at least 24 hours before and you get a coupon worth what you paid, valid for 1 month. See the <button type="button" class="info-link" data-info="refunds">Refund Policy</button>.']);
+    else if(!r.__noBook) faqs.push(['Can I cancel?', PAY_ONLINE ? 'Cancel at least 24 hours before and you get a coupon worth what you paid, valid for 1 month. See the <button type="button" class="info-link" data-info="refunds">Refund Policy</button>.' : 'Yes. You pay at the venue, so there is nothing to refund: just tell us on WhatsApp and we cancel or move your booking.']);
     if(r.address || where) faqs.push(['Where is it?', kzEsc(r.address || where) + (r.parking ? '. ' + kzEsc(r.parking) + '.' : '.')]);
     document.getElementById('vnPanelFaq').innerHTML = '<div class="vn-faq">' + faqs.map(function(f, i){ return '<details' + (i ? '' : ' open') + '><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('') + '</div>';
     vnTab('About');
@@ -6084,7 +6087,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       if(booker.live.adults) rows.push(['Adults', String(booker.live.adults)]);
       if(booker.live.theme) rows.push([booker.live.themeLabel || 'Theme', booker.live.theme]);
       if(booker.live.coupon) rows.push(['Coupon', booker.live.coupon]);
-      rows.push(item.request ? ['Status', 'Request sent · the venue confirms by phone'] : [item.advance ? 'Advance paid' : 'Amount Paid', booker.live.total === 0 ? 'Free' : inr(booker.live.total)]);
+      rows.push(item.request ? ['Status', 'Request sent · the venue confirms by phone'] : !PAY_ONLINE ? ['Pay at the venue', booker.live.total === 0 ? 'Free' : inr(booker.live.total)] : [item.advance ? 'Advance paid' : 'Amount Paid', booker.live.total === 0 ? 'Free' : inr(booker.live.total)]);
       if(item.advance) rows.push(['Rest of the price', 'The venue confirms it; your advance comes off']);
       if(booker.method && !item.request && booker.live.total > 0){
         rows.push(['Paid via', booker.method]);
@@ -6143,7 +6146,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       kids: L.qty || '', adults: L.adults || '', name: booker.name, dob: booker.dob || '', mobile: booker.phone, email: booker.email,
       children: (booker.kids || []).map(function(k){ return k.name + (k.age ? ' (' + k.age + ')' : ''); }).join(', '),
       theme: L.theme || '', coupon: L.coupon || '', amount: L.total || 0,
-      payment: item.request ? 'Request, no payment' : !L.total ? 'Free' : (item.advance ? 'Advance' : 'Full') + ' by ' + (booker.method || 'UPI') + ' (to check)',
+      payment: item.request ? 'Request, no payment' : !L.total ? 'Free' : !PAY_ONLINE ? 'Pay at venue' : (item.advance ? 'Advance' : 'Full') + ' by ' + (booker.method || 'UPI') + ' (to check)',
       utr: booker.utr || '', page: location.hostname || 'file'
     };
     try{
@@ -6447,7 +6450,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
   var emailModal = document.getElementById('emailModal');
   var lastEmail = null, mailTimer = null;
   var EMAIL_TIPS = {
-    activity:['Show this email or the booking reference at the counter','Arrive 10 minutes early for the safety briefing','Cancel 24+ hours before for a coupon worth what you paid'],
+    activity:['Show this email or the booking reference at the counter','Arrive 10 minutes early for the safety briefing','Plans changed? Tell us on WhatsApp to cancel or move your booking'],
     movie:['Reply with the birthday message you\u2019d like on the big screen','Arrive 30 minutes early for cake cutting in the lounge','Bring the cake; all other food is served by the cinema'],
     playarea:['Grip socks are required (sold at the counter)','One grown-up per child enters free','Arrive 10 minutes early to sign the safety form'],
     event:['Show this email at the gate','Stroller parking is at the entrance','The lost-child desk is near the main gate'],
@@ -6586,7 +6589,8 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
   /* ---------- CHECKOUT STEPS: When -> Tickets -> Details -> Pay ---------- */
   var bk = {step:0, paid:false};
   var bkErrEl = document.getElementById('bkErr');
-  function bkFree(){ return live.item && (live.item.request || live.type === 'playschool' || liveTotal() === 0); }
+  function bkFree(){ return live.item && (!PAY_ONLINE || live.item.request || live.type === 'playschool' || liveTotal() === 0); }
+  function payAtVenue(){ return !PAY_ONLINE && live.item && !live.item.request && liveTotal() > 0; }
   /* UPI payment to the business account, from the QR the team supplied (img/pay-qr.png encodes the same details).
      There is no payment gateway, so the site can't see the payment: parents type the UTR and the team matches it. */
   var UPI = {pa:'MSSSSCHOOLSALADPRIVATELIMITED.eazypay@icici', pn:'M/S.SS SCHOOL SALAD PRIVATE LIMITED', tr:'EZYS9899516989'};
@@ -6636,11 +6640,11 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       subEl.textContent = 'Pick a date and time';
     }else{
       var d = live.days[live.day];
-      totalEl.textContent = live.item.request ? 'Free to request' : total === 0 ? (bk.coupon ? inr(0) : 'Free') : inr(total);
+      totalEl.textContent = live.item.request ? 'Free to request' : payAtVenue() ? inr(liveTotal()) + ' at the venue' : total === 0 ? (bk.coupon ? inr(0) : 'Free') : inr(total);
       subEl.textContent = (live.type === 'camp' ? d.sub : d.top + ', ' + d.sub) + ' \u00b7 ' + live.slot + ' \u00b7 ' + live.qty + ' ' + unitWord(live.qty) + (hasAdults() ? ' + ' + live.adults + ' ' + adultWord(live.adults) : '');
     }
     var label = bk.step < 2 ? 'Continue' : bk.step === 2 ? (free ? 'Review' : 'Continue to pay') :
-      live.item.request ? 'Send request' : live.type === 'playschool' ? 'Book free tour' : total === 0 ? (bk.coupon ? 'Confirm with coupon' : 'Confirm booking') : 'I\u2019ve paid ' + inr(total);
+      live.item.request ? 'Send request' : live.type === 'playschool' ? 'Book free tour' : !PAY_ONLINE ? 'Confirm booking' : total === 0 ? (bk.coupon ? 'Confirm with coupon' : 'Confirm booking') : 'I\u2019ve paid ' + inr(total);
     liveSubmit.disabled = bk.step === 0 && !live.slot;
     if(!liveSubmit.classList.contains('is-busy')) liveSubmit.textContent = bk.step === 0 && !live.slot ? 'Pick a time' : label;
   }
@@ -6665,6 +6669,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       html = (op ? bkLine('Ticket', kzEsc(op.label) + ' \u00b7 ' + (op.weekend ? 'weekend' : 'weekday') + ' price') : '') +
         bkLine(live.qty + ' ' + unitWord(live.qty) + ' \u00d7 ' + (u ? inr(u) : 'Free'), u ? inr(u * live.qty) : 'Free') + adultLine + bkLine('Booking fee', '<span class="free">Free</span>') + bkLine('Total', liveTotal() ? inr(liveTotal()) : 'Free', 'total');
     }
+    if(payAtVenue()) html += bkLine('Pay now', '<span class="free">\u20b90</span>') + bkLine('You pay', 'At the venue, on the day');
     document.getElementById('bkBreak').innerHTML = html;
   }
   function bkSummary(){
@@ -6679,7 +6684,8 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       (live.theme && isPkg() ? bkLine(live.type === 'movie' ? 'Film' : 'Theme', kzEsc(live.theme)) : '') +
       bkLine(bkParty ? 'Birthday child' : 'Booked by', kzEsc(who)) +
       (bk.coupon && !bkFree() ? bkLine('Coupon ' + kzEsc(bk.coupon.code), '\u2212' + inr(cpnOff()), 'coupon') : '') +
-      bkLine(bkFree() ? 'To pay now' : live.item.advance ? 'Advance to pay now' : bk.coupon ? 'To pay' : 'Total', bkFree() ? '<span class="free">\u20b90</span>' : inr(payTotal()), 'total');
+      (payAtVenue() ? bkLine('Pay at the venue', inr(liveTotal()), 'total') :
+      bkLine(bkFree() ? 'To pay now' : live.item.advance ? 'Advance to pay now' : bk.coupon ? 'To pay' : 'Total', bkFree() ? '<span class="free">\u20b90</span>' : inr(payTotal()), 'total'));
     document.getElementById('bkCoupon').hidden = bkFree();
     bkUpiSync();
     document.getElementById('bkPayBox').hidden = bkFree() || payTotal() === 0;
@@ -7656,9 +7662,9 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       '<p>Our blog is coming soon, with weekend plans, birthday party ideas, guides to play areas in each part of Delhi-NCR, and tips from parents.</p>' +
       '<p>Want the best picks in the meantime? Join our weekend list in the footer and we\u2019ll send them straight to your inbox.</p>'},
     help:{kicker:'Support', title:'Help Center', body:
-      '<details><summary>How do I book?</summary><p>Open any play area, party venue, event or activity, pick a date and time, choose how many kids (and adults) are coming, add your details and pay by UPI. Places without a fixed price on EazyPlay take a small advance to hold your slot; the venue confirms the final price and the advance comes off it.</p></details>' +
+      '<details><summary>How do I book?</summary><p>Open any play area, party venue, event or activity, pick a date and time, choose how many kids (and adults) are coming, add your details and send it. Nothing is paid on the website: you pay at the venue on the day. We confirm your booking on WhatsApp.</p></details>' +
       '<details><summary>Where are my tickets?</summary><p>Your tickets arrive on WhatsApp and email right after booking. Show either one at the venue counter.</p></details>' +
-      '<details><summary>Can I cancel or change my booking?</summary><p>Yes. Cancel at least 24 hours before an activity and you get a one-time coupon worth what you paid, valid for 1 month (we don\u2019t give cash refunds). If rain cancels outdoor plans you can reschedule for free. See our <button type="button" class="info-link" data-info-go="refunds">Refund Policy</button>.</p></details>' +
+      '<details><summary>Can I cancel or change my booking?</summary><p>Yes. You pay at the venue, so there is nothing to refund: just tell us on WhatsApp and we cancel or move your booking. See our <button type="button" class="info-link" data-info-go="refunds">Cancellation Policy</button>.</p></details>' +
       '<details><summary>Do adults need a ticket?</summary><p>One grown-up stays with the kids, and at play areas one adult per child enters free. Add the number of adults when you book so the venue knows who\u2019s coming.</p></details>' +
       '<details><summary>What should my child wear?</summary><p>Comfortable clothes. Play areas and trampoline parks need grip socks, which are sold at the counter if you forget.</p></details>' +
       '<details><summary>What are EazyPoints?</summary><p>You get 100 EazyPoints when you sign up and 10 more with every booking. Use them on your next booking.</p></details>' +
@@ -7667,14 +7673,11 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       '<p>Every place listed on EazyPlay passes a 40-point safety and hygiene check before it goes live, and we keep checking after that.</p>' +
       '<h4>What we look at</h4><ul><li><b>Equipment:</b> slides, climbing frames, trampolines and ball pits are sturdy, padded where they should be, and in good repair</li><li><b>Cleanliness:</b> play areas, ball pits, toilets and baby-changing rooms are cleaned regularly</li><li><b>Staff:</b> trained staff watch every play zone, and big kids and little ones play in separate areas</li><li><b>First aid:</b> a first-aid kit on site and staff who know how to use it</li><li><b>Exits and entry:</b> clear fire exits and a controlled entrance, so kids can\u2019t wander out</li><li><b>Age rules:</b> clear age and height limits for each activity</li></ul>' +
       '<h4>Something wrong at a venue?</h4><p>Tell us right away through our <button type="button" class="info-link" data-info-go="contact">contact form</button>. We follow up with the venue and may pause its listing while we check.</p>'},
-    refunds:{kicker:'Support', title:'Refund Policy', body:
-      '<h4>No cash refunds</h4><p>EazyPlay doesn\u2019t refund money. Instead, when you cancel in time we give you a coupon worth the full amount you paid, to use on your next booking.</p>' +
-      '<h4>Cancelling</h4><p>Cancel at least 24 hours before your activity starts and you get a coupon for the full amount you paid. Cancellations within 24 hours of the start time don\u2019t get a coupon.</p>' +
-      '<h4>Rain on outdoor plans</h4><p>If rain cancels an outdoor activity, you can reschedule to another date for free.</p>' +
-      '<h4>If the venue cancels</h4><p>If a venue cancels or can\u2019t honour your booking, you get a coupon for the full amount you paid, or you can move to another date or venue.</p>' +
-      '<h4>How the coupon works</h4><p>Every coupon has its own unique code, different from any coupon you had before, and it\u2019s sent to your WhatsApp and email. It can be used once, on any EazyPlay booking, for up to its full value. It expires 1 month after the day it\u2019s issued, so use it within that month. To see your coupon, tap <button type="button" class="info-link" data-coupon-open>Open my coupon</button> at the bottom of the site. If you paid an advance to hold a slot, the coupon is worth that advance.</p>' +
-      '<p><button type="button" class="info-link" data-coupon-demo>See how a coupon arrives</button></p>' +
-      '<p>Questions about a coupon? <button type="button" class="info-link" data-info-go="contact">Contact us</button>.</p>'},
+    refunds:{kicker:'Support', title:'Cancellation Policy', body:
+      '<h4>Nothing to pay online</h4><p>You don\u2019t pay anything on EazyPlay. You book here, we confirm it on WhatsApp, and you pay the venue when you get there.</p>' +
+      '<h4>Cancelling or changing</h4><p>Plans changed? Message us on WhatsApp and we cancel your booking or move it to another date. There is no charge from us, and there is nothing to refund.</p>' +
+      '<h4>If the venue cancels</h4><p>If a venue cancels or can\u2019t honour your booking, we help you move to another date or another venue.</p>' +
+      '<p>Questions? <button type="button" class="info-link" data-info-go="contact">Contact us</button>.</p>'},
     privacy:{kicker:'Legal', title:'Privacy Policy', body:
       '<h4>What we collect</h4><p>When you book or sign up we collect your name, mobile number and email, and for bookings the names and ages of the kids coming. We also keep the city or area you pick so we can show places near you. If you sign in with Google, Google shares your name, email address and profile picture with us; we use them only to create and sign in to your EazyPlay account.</p>' +
       '<h4>How we use it</h4><ul><li>To make your booking and send your tickets on WhatsApp and email</li><li>To share what a venue needs to know about your booking (name, phone, number of kids and adults)</li><li>To send updates about your booking, and weekend picks if you ask for them</li></ul>' +
@@ -7683,11 +7686,11 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     terms:{kicker:'Legal', title:'Terms of Use', body:
       '<p>By booking through EazyPlay you agree to these terms and to the rules of the venue you visit.</p>' +
       '<h4>Bookings</h4><ul><li>Your booking is with the venue; EazyPlay helps you find, book and pay for it</li><li>Bring your ticket (WhatsApp or email) to the venue</li><li>Follow the venue\u2019s safety rules, age limits and dress rules, such as grip socks</li><li>Children must be accompanied by an adult</li></ul>' +
-      '<h4>Cancellations and coupons</h4><p>See our <button type="button" class="info-link" data-info-go="refunds">Refund Policy</button>.</p>' +
+      '<h4>Cancellations and coupons</h4><p>See our <button type="button" class="info-link" data-info-go="refunds">Cancellation Policy</button>.</p>' +
       '<h4>Prices and availability</h4><p>Prices and open slots come from venues and can change. Photos marked with a small \u201ci\u201d (\u201cExample photo\u201d) show the kind of place, not the venue itself.</p>'},
     sitemap:{kicker:'Site', title:'Sitemap', body:
       '<ul class="info-sitemap"><li><a href="#featured" data-info-close>Home</a></li><li><a href="#playareas" data-info-close>Play Areas</a></li><li><a href="#parties" data-info-close>Birthday Parties</a></li><li><a href="#events" data-info-close>Kidz Events</a></li><li><a href="#activities" data-info-close>Activities</a></li><li><a href="#explore" data-info-close>Explore</a></li>' +
-      '<li><button type="button" class="info-link" data-info-go="about">About Us</button></li><li><button type="button" class="info-link" data-info-go="help">Help Center</button></li><li><button type="button" class="info-link" data-info-go="safety">Safety Standards</button></li><li><button type="button" class="info-link" data-info-go="refunds">Refund Policy</button></li><li><button type="button" class="info-link" data-info-go="privacy">Privacy Policy</button></li><li><button type="button" class="info-link" data-info-go="terms">Terms of Use</button></li><li><button type="button" class="info-link" data-info-go="contact">Contact Us</button></li></ul>'}
+      '<li><button type="button" class="info-link" data-info-go="about">About Us</button></li><li><button type="button" class="info-link" data-info-go="help">Help Center</button></li><li><button type="button" class="info-link" data-info-go="safety">Safety Standards</button></li><li><button type="button" class="info-link" data-info-go="refunds">Cancellation Policy</button></li><li><button type="button" class="info-link" data-info-go="privacy">Privacy Policy</button></li><li><button type="button" class="info-link" data-info-go="terms">Terms of Use</button></li><li><button type="button" class="info-link" data-info-go="contact">Contact Us</button></li></ul>'}
   };
   var infoModal = document.getElementById('infoModal'), infoLastFocus = null;
   function openInfo(key){
