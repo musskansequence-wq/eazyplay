@@ -16,6 +16,21 @@
   gtag('config', 'G-SX14QGTRP9');
 })();
 </script>
+<!-- Meta Pixel: stays off until the Pixel (dataset) ID from Meta Events Manager is put in META_PIXEL_ID. eazyplay.in only. -->
+<script>
+(function(){
+  var META_PIXEL_ID = '';
+  if (META_PIXEL_ID && /(^|\.)eazyplay\.in$/.test(location.hostname)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName('script')[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+  }
+  /* one call for both: Google Analytics event name, Meta standard event name. Never pass names, phones or emails here. */
+  window.epTrack = function(gaName, metaName, gaData, metaData, metaId){
+    try { if (typeof gtag === 'function') gtag('event', gaName, gaData || {}); } catch (e) {}
+    try { if (typeof fbq === 'function') fbq('track', metaName, metaData || {}, metaId ? {eventID: metaId} : {}); } catch (e) {}
+  };
+})();
+</script>
 <title>EazyPlay – Kids’ Play Areas, Activities &amp; Parties in Noida &amp; Gurgaon</title>
 <meta name="description" content="Find and book kids’ play areas, activities and birthday party venues in Noida and Gurgaon. Photos, prices and timings, booked online in a minute.">
 <link rel="canonical" href="https://eazyplay.in/">
@@ -1694,18 +1709,29 @@
 
   /* featured carousel */
   .feature-band{ padding:calc(var(--nav-h, 124px) + 22px) 0 0; }
-  .fx{ position:relative; height:560px; border-radius:24px; overflow:hidden; background:var(--coral); isolation:isolate; }
+  .fx{ position:relative; height:460px; border-radius:24px; overflow:hidden; background:var(--coral); isolation:isolate; }
   .fx-slide{ position:absolute; inset:0; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); align-items:center; gap:32px; padding:40px 72px; opacity:0; visibility:hidden; transition:opacity .55s ease, visibility .55s; }
   .fx-slide.on{ opacity:1; visibility:visible; }
   .fx-bg{ position:absolute; inset:-60px; background-size:cover; background-position:center; filter:blur(40px) saturate(1.25); opacity:.6; z-index:0; }
   @media (max-width:800px){ .fx-bg{ display:none; } } /* a 40px blur is slow to draw on phones (iPhone scroll stutter) */
   /* offer strip above the featured carousel */
   .offer-strip{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px; margin:0 0 14px; padding:9px 18px; border-radius:999px; background:#fff3bd; color:#3b2a4a; font-size:.93rem; font-weight:500; line-height:1.3; text-align:center; text-decoration:none; transition:background .15s ease; }
-  .offer-strip:hover{ background:#ffeb99; }
+  .offer-strip a{ color:inherit; font-weight:700; text-underline-offset:3px; }
+  /* what EazyPlay is, above everything else on the first screen */
+  .ez-intro{ display:flex; align-items:center; justify-content:space-between; gap:14px 32px; margin:0 0 16px; }
+  .intro-h{ margin:0 0 8px; font-size:clamp(1.6rem, 3vw, 2.4rem); line-height:1.12; font-weight:800; text-wrap:balance; }
+  .intro-pts{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px 18px; font-weight:600; color:var(--ink); }
+  .intro-pts li::before{ content:"\2713"; margin-right:6px; color:var(--aqua-deep); font-weight:800; }
+  .intro-cta, .intro-cta:hover{ flex:none; text-decoration:none; background:var(--ink); color:#fff; padding:14px 28px; }
+  .vn-deal{ margin:10px 0 0; padding:10px 14px; border-radius:12px; background:#fff3bd; color:#3b2a4a; font-size:.92rem; line-height:1.4; }
+  .vn-deal[hidden]{ display:none; }
+  #vnBook, #vnBook:hover{ background:var(--ink); color:#fff; }
+  @media (max-width:600px){ .cat-tile.t-event .cat-soon{ top:auto; bottom:10px; } }
   .offer-strip .icon{ flex:none; color:#e07a3f; }
   .offer-strip b{ font-weight:800; }
-  .offer-strip u{ font-weight:700; text-decoration-thickness:2px; text-underline-offset:3px; white-space:nowrap; }
-  @media (max-width:600px){ .offer-strip{ border-radius:16px; padding:8px 14px; font-size:.86rem; margin-bottom:12px; } .offer-strip u{ display:none; } .offer-strip{ flex-wrap:nowrap; text-align:left; } }
+  @media (max-width:600px){ .offer-strip{ border-radius:16px; padding:8px 14px; font-size:.86rem; margin-bottom:12px; } .offer-strip{ flex-wrap:nowrap; text-align:left; }
+    .feature-band{ padding-top:calc(var(--nav-h, 124px) + 14px); }
+    .ez-intro{ flex-direction:column; align-items:stretch; margin-bottom:12px; } .intro-pts{ font-size:.9rem; gap:2px 14px; } .intro-cta{ text-align:center; padding:13px 20px; } }
   /* phones: keep the account and menu buttons on the logo row so the header is one row shorter */
   @media (max-width:430px){
     .nav .nav-top{ column-gap:8px; }
@@ -1727,7 +1753,7 @@
   .fx-cta{ background:var(--ink); color:#ffffff; border:none; border-radius:14px; padding:15px 30px; font:600 1rem var(--font-body); cursor:pointer; transition:transform .15s ease, background .15s ease; }
   .fx-cta:hover{ background:var(--grape); transform:translateY(-1px); }
   .fx-cta:focus-visible, .fx-nav:focus-visible, .fx-dots button:focus-visible{ outline:3px solid var(--grape); outline-offset:3px; }
-  .fx-poster{ justify-self:center; width:min(480px, 100%); aspect-ratio:1/1; border-radius:18px; overflow:hidden; box-shadow:var(--shadow-lg); }
+  .fx-poster{ justify-self:center; width:min(380px, 100%); aspect-ratio:1/1; border-radius:18px; overflow:hidden; box-shadow:var(--shadow-lg); }
   .fx-poster img{ width:100%; height:100%; object-fit:cover; display:block; }
   .fx-poster .ex-tag{ position:absolute; left:10px; bottom:10px; right:auto; top:auto; }
   .fx-nav{ position:absolute; top:50%; z-index:3; width:40px; height:40px; margin-top:-20px; border-radius:50%; border:none; background:rgba(255,255,255,.9); color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm); }
@@ -1738,9 +1764,10 @@
   .fx-dots button.on{ width:24px; background:var(--ink); }
   .fx-empty{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--ink-faint); font-weight:500; }
   @media (max-width:800px){
-    .fx{ height:580px; border-radius:18px; }
+    .fx{ height:460px; border-radius:18px; }
+    .fx-when{ display:none; }
     .fx-slide{ grid-template-columns:1fr; align-content:start; gap:18px; padding:22px 20px 26px; }
-    .fx-poster{ order:-1; justify-self:stretch; width:100%; aspect-ratio:16/10; }
+    .fx-poster{ order:-1; justify-self:stretch; width:100%; aspect-ratio:2/1; }
     .fx-slide::before{ background:rgba(255,255,255,.82); }
     .fx-nav{ display:none; }
   }
@@ -1881,6 +1908,12 @@
   @media (max-width:600px){ .grid, .ex-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px 14px; } .xcard-art, .ex-photo{ aspect-ratio:1/1; }
     /* two cards per row: the photo tag moves to the bottom corner so it doesn't sit on the "#5 · Noida" label */
     .ex-photo .ex-tag{ top:auto; bottom:8px; right:auto; left:8px; } }
+
+  /* simpler venue cards: no rank number; on phones just photo, name, area, price and the button */
+  .ex-card .tp-rank{ display:none; }
+  @media (max-width:600px){
+    .ex-card[data-real-id] .ex-type, .ex-card[data-real-id] .ep-share:not(.ep-save), .ex-card[data-real-id] .tp-cap{ display:none; }
+  }
 
   /* buttons, modals, footer */
   .btn{ border-radius:12px; }
@@ -2148,9 +2181,9 @@
     <nav class="top-tabs" id="topTabs" aria-label="Sections">
       <a href="#playareas" data-tab="playareas">Play Areas</a>
       <a href="#parties" data-tab="parties">Birthday Parties</a>
-      <a href="#events" data-tab="events">Kidz Events</a>
       <a href="#activities" data-tab="activities">Activities</a>
       <a href="#returnGifts" data-tab="returnGifts">Return Gifts</a>
+      <a href="#events" data-tab="events">Kidz Events</a>
     </nav>
     <div class="nav-right">
       <div class="team-menu" id="teamMenu" hidden>
@@ -2185,9 +2218,9 @@
   <a href="#featured">Home</a>
   <a href="#playareas">Play Areas</a>
   <a href="#parties">Birthday Parties</a>
-  <a href="#events">Kidz Events</a>
   <a href="#activities">Activities</a>
   <a href="#returnGifts">Return Gifts</a>
+  <a href="#events">Kidz Events <small>(coming soon)</small></a>
   <a href="#mascots">Mascots <small>(coming soon)</small></a>
   <a href="#" id="mobileWishlistLink">Wishlist <span id="mobileWishlistCount"></span></a>
   <a href="#" id="mobileAuthLink">Log In / Sign Up</a>
@@ -2197,7 +2230,14 @@
 <!-- ===== FEATURED CAROUSEL ===== -->
 <section class="feature-band" id="featured" aria-label="Featured near you">
   <div class="container">
-    <a class="offer-strip" href="#playareas" id="offerStrip"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#ic-tag"/></svg><span><b>10% off</b> at Giggle Garden and Play Town when you book on EazyPlay</span><u>See play areas</u></a>
+    <div class="ez-intro">
+      <div class="intro-copy">
+        <h1 class="intro-h">Find and book kids’ play areas in <span id="introCity">Noida</span></h1>
+        <ul class="intro-pts"><li>Book free</li><li>Get confirmation on WhatsApp</li><li>Pay at the venue</li></ul>
+      </div>
+      <a class="btn intro-cta" href="#playareas">See play areas</a>
+    </div>
+    <p class="offer-strip" id="offerStrip"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#ic-tag"/></svg><span><b>10% off</b> play tickets at <a href="#v=noida-play-19">Giggle Garden</a> and <a href="#v=noida-play-55">Play Town</a></span></p>
     <div class="fx" id="fx" aria-roledescription="carousel">
       <div class="fx-track" id="fxTrack"></div>
       <button type="button" class="fx-nav fx-prev" id="fxPrev" aria-label="Previous"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
@@ -2236,7 +2276,15 @@
 <path d="M32 46 q7 7 14 0 q7 7 14 0 q7 7 14 0 q7 7 14 0 v-6 h-56z" fill="#F0789B"/>
 <circle cx="40" cy="80" r="2.6" fill="#FFD66B"/><circle cx="60" cy="84" r="2.6" fill="#7EE0A1"/><circle cx="80" cy="80" r="2.6" fill="#8FD3FF"/>
 <rect x="45" y="24" width="5" height="16" rx="2" fill="#8FD3FF"/><rect x="57.5" y="22" width="5" height="18" rx="2" fill="#FFD66B"/><rect x="70" y="24" width="5" height="16" rx="2" fill="#7EE0A1"/>
-<ellipse cx="47.5" cy="19" rx="3.2" ry="5" fill="url(#tB3)"/><ellipse cx="60" cy="17" rx="3.2" ry="5" fill="url(#tB3)"/><ellipse cx="72.5" cy="19" rx="3.2" ry="5" fill="url(#tB3)"/></svg></span></a><a href="#events" class="cat-tile t-event"><span class="cat-tile-name">Kidz Events</span><span class="cat-tile-art"><svg viewBox="-12 0 144 110" aria-hidden="true"><defs>
+<ellipse cx="47.5" cy="19" rx="3.2" ry="5" fill="url(#tB3)"/><ellipse cx="60" cy="17" rx="3.2" ry="5" fill="url(#tB3)"/><ellipse cx="72.5" cy="19" rx="3.2" ry="5" fill="url(#tB3)"/></svg></span></a><a href="#activities" class="cat-tile t-act"><span class="cat-tile-name">Activities</span><span class="cat-tile-art"><svg viewBox="-12 0 144 110" aria-hidden="true"><defs>
+<linearGradient id="tD1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCD3E8"/></linearGradient>
+<radialGradient id="tD2" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#7FB8FF"/><stop offset="1" stop-color="#2E5FD0"/></radialGradient></defs>
+<ellipse cx="62" cy="101" rx="46" ry="6" fill="#3B2A4A" opacity=".12"/>
+<path d="M80 10 c9 0 11 10 9 18 c-2 8 -6 10 -4 18 c3 12 10 22 10 36 c0 10 -6 17 -15 17 s-15 -7 -15 -17 c0 -14 7 -24 10 -36 c2 -8 -2 -10 -4 -18 c-2 -8 0 -18 9 -18z" fill="url(#tD1)"/>
+<path d="M71.4 36 h17.2 l-.8 6 h-15.6z M70.6 46 h18.8 l-.6 5 h-17.6z" fill="#E5486B"/>
+<circle cx="42" cy="76" r="24" fill="url(#tD2)"/>
+<circle cx="36" cy="66" r="3.4" fill="#1E3A8A"/><circle cx="46" cy="64" r="3.4" fill="#1E3A8A"/><circle cx="41" cy="73" r="3.4" fill="#1E3A8A"/>
+<path d="M28 62 a18 18 0 0 1 10 -7" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span></a><a href="#events" class="cat-tile t-event"><span class="cat-soon">Soon</span><span class="cat-tile-name">Kidz Events</span><span class="cat-tile-art"><svg viewBox="-12 0 144 110" aria-hidden="true"><defs>
 <linearGradient id="tC1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B79CF2"/><stop offset="1" stop-color="#7C5BD6"/></linearGradient>
 <linearGradient id="tC2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8FA3"/><stop offset="1" stop-color="#E5486B"/></linearGradient></defs>
 <ellipse cx="60" cy="101" rx="48" ry="6" fill="#3B2A4A" opacity=".12"/>
@@ -2248,15 +2296,7 @@
 <path d="M14 58 q8 8 15 0 q8 8 15 0 q8 8 16 0 q8 8 15 0 q8 8 16 0 q8 8 15 0" fill="#FFD66B"/>
 <rect x="58.5" y="6" width="3" height="18" rx="1.5" fill="#8E6B4B"/>
 <path d="M61.5 6 l14 5 l-14 5z" fill="#7EE0A1"/>
-<circle cx="24" cy="30" r="3" fill="#FFD66B"/><circle cx="98" cy="26" r="2.5" fill="#8FD3FF"/><circle cx="92" cy="40" r="2" fill="#FF8FA3"/></svg></span></a><a href="#activities" class="cat-tile t-act"><span class="cat-tile-name">Activities</span><span class="cat-tile-art"><svg viewBox="-12 0 144 110" aria-hidden="true"><defs>
-<linearGradient id="tD1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCD3E8"/></linearGradient>
-<radialGradient id="tD2" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#7FB8FF"/><stop offset="1" stop-color="#2E5FD0"/></radialGradient></defs>
-<ellipse cx="62" cy="101" rx="46" ry="6" fill="#3B2A4A" opacity=".12"/>
-<path d="M80 10 c9 0 11 10 9 18 c-2 8 -6 10 -4 18 c3 12 10 22 10 36 c0 10 -6 17 -15 17 s-15 -7 -15 -17 c0 -14 7 -24 10 -36 c2 -8 -2 -10 -4 -18 c-2 -8 0 -18 9 -18z" fill="url(#tD1)"/>
-<path d="M71.4 36 h17.2 l-.8 6 h-15.6z M70.6 46 h18.8 l-.6 5 h-17.6z" fill="#E5486B"/>
-<circle cx="42" cy="76" r="24" fill="url(#tD2)"/>
-<circle cx="36" cy="66" r="3.4" fill="#1E3A8A"/><circle cx="46" cy="64" r="3.4" fill="#1E3A8A"/><circle cx="41" cy="73" r="3.4" fill="#1E3A8A"/>
-<path d="M28 62 a18 18 0 0 1 10 -7" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span></a><a href="#mascots" class="cat-tile t-masc"><span class="cat-soon">Soon</span><span class="cat-tile-name">Mascots</span><span class="cat-tile-art"><svg viewBox="-12 0 144 110" aria-hidden="true"><defs>
+<circle cx="24" cy="30" r="3" fill="#FFD66B"/><circle cx="98" cy="26" r="2.5" fill="#8FD3FF"/><circle cx="92" cy="40" r="2" fill="#FF8FA3"/></svg></span></a><a href="#mascots" class="cat-tile t-masc"><span class="cat-soon">Soon</span><span class="cat-tile-name">Mascots</span><span class="cat-tile-art"><svg viewBox="-12 0 144 110" aria-hidden="true"><defs>
 <linearGradient id="tE1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B267"/><stop offset="1" stop-color="#E8904A"/></linearGradient>
 <linearGradient id="tE2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B98AD0"/><stop offset="1" stop-color="#8a4fa0"/></linearGradient></defs>
 <ellipse cx="60" cy="101" rx="40" ry="6" fill="#3B2A4A" opacity=".12"/>
@@ -2284,10 +2324,10 @@
   <div class="container hero-grid">
     <div class="hero-head">
       <span class="eyebrow"><span class="dot"></span>Delhi-NCR's one-stop platform for everything kids</span>
-      <h1 id="heroHeadline" aria-label="Magical days out, booked in a hop.">
+      <p id="heroHeadline" aria-label="Magical days out, booked in a hop.">
         <span class="word">Magical</span> <span class="word">days</span> <span class="word">out,</span>
         <span class="word accent booked-word">booked<svg class="squiggle" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 20 4 37 13 T 71 13 T 105 13 T 139 13 T 173 13 T 197 10" fill="none" stroke="#FFD75E" stroke-width="7" stroke-linecap="round"/></svg></span> <span class="word">in</span> <span class="word">a</span> <span class="word accent-2 hop-word"><span class="hop-bounce">hop.</span><svg class="hop-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10Z" fill="#FFD75E" stroke="#3b2a4a" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
-      </h1>
+      </p>
       <p class="lead">Play areas, birthday parties, kids’ events and activities — 500+ safety-checked listings the whole family will love, filtered by city and age, sorted in under a minute. Magical Days Out for Kids, guaranteed.</p>
 
       <form class="search-card" id="heroSearchForm">
@@ -2472,104 +2512,6 @@
         </svg>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== MASCOT BOOKING (coming soon) ===== -->
-<section class="section section-tight" id="mascots" aria-labelledby="mascotTitle">
-  <div class="container">
-    <div class="msc-card reveal">
-      <span class="msc-blob b1" aria-hidden="true"></span><span class="msc-blob b2" aria-hidden="true"></span><span class="msc-blob b3" aria-hidden="true"></span>
-      <div class="msc-copy">
-        <span class="msc-soon"><span class="msc-pulse" aria-hidden="true"></span>Coming soon</span>
-        <h2 id="mascotTitle">Mascot <span class="w-pink">booking</span></h2>
-        <p>Bring your kid&rsquo;s favourite characters to the party. Soon you can book a costumed mascot to join the cake cutting, dances, games and photos.</p>
-        <ul class="msc-points">
-          <li><span class="msc-tick" aria-hidden="true">&#10003;</span>Popular kids&rsquo; characters</li>
-          <li><span class="msc-tick" aria-hidden="true">&#10003;</span>Dances, games &amp; photos</li>
-          <li><span class="msc-tick" aria-hidden="true">&#10003;</span>For parties across Delhi-NCR</li>
-        </ul>
-        <div class="msc-foot">
-          <div class="msc-date">
-            <span class="msc-date-ic" aria-hidden="true"><svg class="icon" width="22" height="22"><use href="#ic-calendar"/></svg></span>
-            <span><small>Launch date</small><b>Coming soon</b></span>
-          </div>
-          <a class="btn btn-dark" id="mascotNotify" href="#" target="_blank" rel="noopener">Notify me on WhatsApp</a>
-        </div>
-      </div>
-      <div class="msc-art" aria-hidden="true">
-        <svg viewBox="0 0 320 300">
-          <defs>
-            <linearGradient id="mBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B267"/><stop offset="1" stop-color="#E8904A"/></linearGradient>
-            <linearGradient id="mHat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B98AD0"/><stop offset="1" stop-color="#8a4fa0"/></linearGradient>
-            <radialGradient id="mBal1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF9FB0"/><stop offset="1" stop-color="#e5566f"/></radialGradient>
-            <radialGradient id="mBal2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C9F7F6"/><stop offset="1" stop-color="#178f8d"/></radialGradient>
-            <radialGradient id="mBal3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE9A0"/><stop offset="1" stop-color="#F5A623"/></radialGradient>
-          </defs>
-          <g class="msc-balloons">
-            <path d="M58 150 C64 190 80 210 92 232" stroke="#6b5a7a" stroke-width="1.6" fill="none"/>
-            <path d="M34 112 C44 160 72 200 92 232" stroke="#6b5a7a" stroke-width="1.6" fill="none"/>
-            <path d="M84 96 C80 150 86 200 92 232" stroke="#6b5a7a" stroke-width="1.6" fill="none"/>
-            <ellipse cx="34" cy="88" rx="22" ry="26" fill="url(#mBal2)"/><path d="M30 113 l4 -2 l4 2 z" fill="#178f8d"/>
-            <ellipse cx="84" cy="70" rx="24" ry="28" fill="url(#mBal1)"/><path d="M80 97 l4 -2 l4 2 z" fill="#e5566f"/>
-            <ellipse cx="58" cy="128" rx="20" ry="23" fill="url(#mBal3)"/><path d="M54 150 l4 -2 l4 2 z" fill="#F5A623"/>
-            <ellipse cx="76" cy="60" rx="6" ry="9" fill="#fff" opacity=".45"/><ellipse cx="27" cy="80" rx="5" ry="8" fill="#fff" opacity=".45"/>
-          </g>
-          <g class="msc-confetti">
-            <circle cx="262" cy="38" r="5" fill="#e5566f"/><circle cx="292" cy="96" r="4" fill="#178f8d"/><circle cx="130" cy="22" r="4" fill="#F5A623"/>
-            <rect x="240" y="70" width="10" height="5" rx="2" fill="#8a4fa0" transform="rotate(30 245 72)"/>
-            <rect x="150" y="56" width="10" height="5" rx="2" fill="#178f8d" transform="rotate(-25 155 58)"/>
-            <path d="M284 150 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 z" fill="#F5A623"/>
-          </g>
-          <ellipse cx="190" cy="284" rx="78" ry="9" fill="#3b2a4a" opacity=".12"/>
-          <ellipse cx="162" cy="276" rx="26" ry="12" fill="#C9743A"/><ellipse cx="218" cy="276" rx="26" ry="12" fill="#C9743A"/>
-          <path d="M140 196 C116 206 104 222 96 232" stroke="#EE9C52" stroke-width="24" stroke-linecap="round" fill="none"/>
-          <circle cx="94" cy="234" r="13" fill="#E8904A"/>
-          <ellipse cx="190" cy="222" rx="64" ry="60" fill="url(#mBody)"/>
-          <ellipse cx="190" cy="232" rx="40" ry="38" fill="#FFE3C2"/>
-          <g class="msc-wave">
-            <path d="M242 196 C262 182 272 160 276 138" stroke="#F2A35C" stroke-width="24" stroke-linecap="round" fill="none"/>
-            <circle cx="277" cy="132" r="14" fill="#E8904A"/>
-          </g>
-          <path d="M190 170 l-22 -11 v24 z M190 170 l22 -11 v24 z" fill="#e5566f"/><circle cx="190" cy="170" r="6" fill="#B9395A"/>
-          <circle cx="146" cy="70" r="20" fill="#E8904A"/><circle cx="146" cy="70" r="10" fill="#FFC9A8"/>
-          <circle cx="234" cy="70" r="20" fill="#E8904A"/><circle cx="234" cy="70" r="10" fill="#FFC9A8"/>
-          <circle cx="190" cy="110" r="56" fill="url(#mBody)"/>
-          <ellipse cx="190" cy="128" rx="26" ry="20" fill="#FFE3C2"/>
-          <ellipse cx="190" cy="118" rx="9" ry="6.5" fill="#3b2a4a"/>
-          <path d="M180 132 q10 10 20 0" stroke="#3b2a4a" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <g class="msc-eyes"><circle cx="168" cy="98" r="6.5" fill="#3b2a4a"/><circle cx="212" cy="98" r="6.5" fill="#3b2a4a"/>
-          <circle cx="170" cy="96" r="2" fill="#fff"/><circle cx="214" cy="96" r="2" fill="#fff"/></g>
-          <ellipse cx="156" cy="124" rx="9" ry="6" fill="#FF8FA3" opacity=".55"/><ellipse cx="224" cy="124" rx="9" ry="6" fill="#FF8FA3" opacity=".55"/>
-          <path d="M166 62 L196 8 L218 60 Z" fill="url(#mHat)"/>
-          <path d="M174 48 L208 40 M182 32 L203 27" stroke="#FFF3BD" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="196" cy="8" r="8" fill="#FFF3BD"/>
-          <path d="M162 62 q28 10 60 -2" stroke="#B4F2F1" stroke-width="6" stroke-linecap="round" fill="none"/>
-        </svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== EVENTS ===== -->
-<section class="section section-tight" id="events">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow"><span class="dot"></span>Mark the calendar</span>
-      <h2 style="margin-top:14px;">Upcoming kids' <span class="w-pink">events</span> &amp; festivals</h2>
-      <p>Melas, carnivals and fairs worth the drive, all in one place.</p>
-    </div>
-    <div class="filter-bar reveal">
-      <div>
-        <span class="chip-label">Price</span>
-        <div class="chip-group" id="eventPriceChips"></div>
-      </div>
-      <div style="margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
-        <span class="chip-label">&nbsp;</span>
-        <span class="result-count" id="eventResultCount">6 events found</span>
-      </div>
-    </div>
-    <div class="grid reveal" id="eventGrid"></div>
   </div>
 </section>
 
@@ -2767,6 +2709,104 @@
   </div>
 </section>
 
+<!-- ===== MASCOT BOOKING (coming soon) ===== -->
+<section class="section section-tight" id="mascots" aria-labelledby="mascotTitle">
+  <div class="container">
+    <div class="msc-card reveal">
+      <span class="msc-blob b1" aria-hidden="true"></span><span class="msc-blob b2" aria-hidden="true"></span><span class="msc-blob b3" aria-hidden="true"></span>
+      <div class="msc-copy">
+        <span class="msc-soon"><span class="msc-pulse" aria-hidden="true"></span>Coming soon</span>
+        <h2 id="mascotTitle">Mascot <span class="w-pink">booking</span></h2>
+        <p>Bring your kid&rsquo;s favourite characters to the party. Soon you can book a costumed mascot to join the cake cutting, dances, games and photos.</p>
+        <ul class="msc-points">
+          <li><span class="msc-tick" aria-hidden="true">&#10003;</span>Popular kids&rsquo; characters</li>
+          <li><span class="msc-tick" aria-hidden="true">&#10003;</span>Dances, games &amp; photos</li>
+          <li><span class="msc-tick" aria-hidden="true">&#10003;</span>For parties across Delhi-NCR</li>
+        </ul>
+        <div class="msc-foot">
+          <div class="msc-date">
+            <span class="msc-date-ic" aria-hidden="true"><svg class="icon" width="22" height="22"><use href="#ic-calendar"/></svg></span>
+            <span><small>Launch date</small><b>Coming soon</b></span>
+          </div>
+          <a class="btn btn-dark" id="mascotNotify" href="#" target="_blank" rel="noopener">Notify me on WhatsApp</a>
+        </div>
+      </div>
+      <div class="msc-art" aria-hidden="true">
+        <svg viewBox="0 0 320 300">
+          <defs>
+            <linearGradient id="mBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B267"/><stop offset="1" stop-color="#E8904A"/></linearGradient>
+            <linearGradient id="mHat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B98AD0"/><stop offset="1" stop-color="#8a4fa0"/></linearGradient>
+            <radialGradient id="mBal1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF9FB0"/><stop offset="1" stop-color="#e5566f"/></radialGradient>
+            <radialGradient id="mBal2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C9F7F6"/><stop offset="1" stop-color="#178f8d"/></radialGradient>
+            <radialGradient id="mBal3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE9A0"/><stop offset="1" stop-color="#F5A623"/></radialGradient>
+          </defs>
+          <g class="msc-balloons">
+            <path d="M58 150 C64 190 80 210 92 232" stroke="#6b5a7a" stroke-width="1.6" fill="none"/>
+            <path d="M34 112 C44 160 72 200 92 232" stroke="#6b5a7a" stroke-width="1.6" fill="none"/>
+            <path d="M84 96 C80 150 86 200 92 232" stroke="#6b5a7a" stroke-width="1.6" fill="none"/>
+            <ellipse cx="34" cy="88" rx="22" ry="26" fill="url(#mBal2)"/><path d="M30 113 l4 -2 l4 2 z" fill="#178f8d"/>
+            <ellipse cx="84" cy="70" rx="24" ry="28" fill="url(#mBal1)"/><path d="M80 97 l4 -2 l4 2 z" fill="#e5566f"/>
+            <ellipse cx="58" cy="128" rx="20" ry="23" fill="url(#mBal3)"/><path d="M54 150 l4 -2 l4 2 z" fill="#F5A623"/>
+            <ellipse cx="76" cy="60" rx="6" ry="9" fill="#fff" opacity=".45"/><ellipse cx="27" cy="80" rx="5" ry="8" fill="#fff" opacity=".45"/>
+          </g>
+          <g class="msc-confetti">
+            <circle cx="262" cy="38" r="5" fill="#e5566f"/><circle cx="292" cy="96" r="4" fill="#178f8d"/><circle cx="130" cy="22" r="4" fill="#F5A623"/>
+            <rect x="240" y="70" width="10" height="5" rx="2" fill="#8a4fa0" transform="rotate(30 245 72)"/>
+            <rect x="150" y="56" width="10" height="5" rx="2" fill="#178f8d" transform="rotate(-25 155 58)"/>
+            <path d="M284 150 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 z" fill="#F5A623"/>
+          </g>
+          <ellipse cx="190" cy="284" rx="78" ry="9" fill="#3b2a4a" opacity=".12"/>
+          <ellipse cx="162" cy="276" rx="26" ry="12" fill="#C9743A"/><ellipse cx="218" cy="276" rx="26" ry="12" fill="#C9743A"/>
+          <path d="M140 196 C116 206 104 222 96 232" stroke="#EE9C52" stroke-width="24" stroke-linecap="round" fill="none"/>
+          <circle cx="94" cy="234" r="13" fill="#E8904A"/>
+          <ellipse cx="190" cy="222" rx="64" ry="60" fill="url(#mBody)"/>
+          <ellipse cx="190" cy="232" rx="40" ry="38" fill="#FFE3C2"/>
+          <g class="msc-wave">
+            <path d="M242 196 C262 182 272 160 276 138" stroke="#F2A35C" stroke-width="24" stroke-linecap="round" fill="none"/>
+            <circle cx="277" cy="132" r="14" fill="#E8904A"/>
+          </g>
+          <path d="M190 170 l-22 -11 v24 z M190 170 l22 -11 v24 z" fill="#e5566f"/><circle cx="190" cy="170" r="6" fill="#B9395A"/>
+          <circle cx="146" cy="70" r="20" fill="#E8904A"/><circle cx="146" cy="70" r="10" fill="#FFC9A8"/>
+          <circle cx="234" cy="70" r="20" fill="#E8904A"/><circle cx="234" cy="70" r="10" fill="#FFC9A8"/>
+          <circle cx="190" cy="110" r="56" fill="url(#mBody)"/>
+          <ellipse cx="190" cy="128" rx="26" ry="20" fill="#FFE3C2"/>
+          <ellipse cx="190" cy="118" rx="9" ry="6.5" fill="#3b2a4a"/>
+          <path d="M180 132 q10 10 20 0" stroke="#3b2a4a" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <g class="msc-eyes"><circle cx="168" cy="98" r="6.5" fill="#3b2a4a"/><circle cx="212" cy="98" r="6.5" fill="#3b2a4a"/>
+          <circle cx="170" cy="96" r="2" fill="#fff"/><circle cx="214" cy="96" r="2" fill="#fff"/></g>
+          <ellipse cx="156" cy="124" rx="9" ry="6" fill="#FF8FA3" opacity=".55"/><ellipse cx="224" cy="124" rx="9" ry="6" fill="#FF8FA3" opacity=".55"/>
+          <path d="M166 62 L196 8 L218 60 Z" fill="url(#mHat)"/>
+          <path d="M174 48 L208 40 M182 32 L203 27" stroke="#FFF3BD" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="196" cy="8" r="8" fill="#FFF3BD"/>
+          <path d="M162 62 q28 10 60 -2" stroke="#B4F2F1" stroke-width="6" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENTS ===== -->
+<section class="section section-tight" id="events">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Mark the calendar</span>
+      <h2 style="margin-top:14px;">Upcoming kids' <span class="w-pink">events</span> &amp; festivals</h2>
+      <p>Melas, carnivals and fairs worth the drive, all in one place.</p>
+    </div>
+    <div class="filter-bar reveal">
+      <div>
+        <span class="chip-label">Price</span>
+        <div class="chip-group" id="eventPriceChips"></div>
+      </div>
+      <div style="margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+        <span class="chip-label">&nbsp;</span>
+        <span class="result-count" id="eventResultCount">6 events found</span>
+      </div>
+    </div>
+    <div class="grid reveal" id="eventGrid"></div>
+  </div>
+</section>
+
 <!-- ===== FOOTER ===== -->
 <section class="section section-tight" id="partner" aria-labelledby="partnerBandTitle">
   <div class="container">
@@ -2950,6 +2990,7 @@
           <h3 id="vnName"></h3>
           <div class="vn-acts"><button type="button" class="vn-share" id="vnShare"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#ic-share"/></svg>Share this place</button><button type="button" class="vn-share vn-save" id="vnSave" aria-pressed="false"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#ic-heart"/></svg><span>Save</span></button></div>
           <p class="vn-rating" id="vnRating" hidden></p>
+          <p class="vn-deal" id="vnDeal" hidden></p>
           <div class="vn-feats" id="vnFeats"></div>
           <ul class="vn-facts" id="vnFacts"></ul>
           <div class="vn-tabs" role="tablist" aria-label="Venue details">
@@ -3548,6 +3589,8 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
       .sort(function(a, b){ return (!!b.pinned - !!a.pinned) || (a.rank - b.rank) || (a.city < b.city ? -1 : a.city > b.city ? 1 : 0); });
   }
   /* one renderer for every section: real venues when the area has them, otherwise example listings padded with nearby ones */
+  /* phones start with 6 cards a section, bigger screens with 12 */
+  function firstCards(){ return window.matchMedia('(max-width:600px)').matches ? 6 : 12; }
   function sectionGrid(o){
     var city = o.state.city;
     var bar = o.grid.parentNode.querySelector('.filter-bar');
@@ -3555,7 +3598,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     var area = areaFor(city);
     if(real.length){
       if(bar) Array.prototype.forEach.call(bar.children, function(ch){ ch.hidden = !ch.contains(o.count); });
-      var shown = REAL.shown[o.kind] || 12;
+      var shown = REAL.shown[o.kind] || firstCards();
       var html;
       if(area){
         var inA = real.filter(function(r){ return r.area === area; });
@@ -4869,7 +4912,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     var icon = TP_KIND_ICON[r.kind] || TP_ICON[r.type] || 'ic-softplay';
     var where = [r.place, r.area, r.region].filter(Boolean).join(', ');
     var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([r.name, r.place, r.area, r.region].filter(Boolean).join(' '));
-    var facts = (r.stars ? '<span class="tp-stars">★ ' + Number(r.stars).toFixed(1) + ' (' + Number(r.reviews || 0) + ')</span>' : '') + [r.when, r.ages, r.price, r.capacity].filter(Boolean).map(function(f){ return '<span>' + kzEsc(f) + '</span>'; }).join('');
+    var facts = (r.stars ? '<span class="tp-stars">★ ' + Number(r.stars).toFixed(1) + ' (' + Number(r.reviews || 0) + ')</span>' : '') + [r.when, r.ages, r.price].filter(Boolean).map(function(f){ return '<span>' + kzEsc(f) + '</span>'; }).join('') + (r.capacity ? '<span class="tp-cap">' + kzEsc(r.capacity) + '</span>' : '');
     return '<article class="ex-card" data-real-id="' + kzEsc(r.id) + '" tabindex="0" aria-label="' + kzEsc(r.name) + ', open details"><div class="ex-photo"><img src="' + cardImg(r) + '" alt="" loading="lazy" decoding="async">' +
       '<span class="tp-rank">#' + Number(r.rank) + (tpCity() === 'all' ? ' \u00b7 ' + kzEsc(r.city) : '') + '</span>' + photoTag(r) +
       '<span class="ex-ic ' + (TP_TINT[r.kind] || 'g-teal') + '"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#' + icon + '"/></svg></span></div>' +
@@ -5032,7 +5075,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     return 'https://wa.me/' + PARTNER_WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
   }
   function planOpen(r){
-    try{ if(typeof gtag === 'function') gtag('event', 'plan_visit', {venue_id:r.id || '', venue_name:r.name || '', venue_kind:r.kind || ''}); }catch(e){}
+    epTrack('plan_visit', 'Contact', {venue_id:r.id || '', venue_name:r.name || '', venue_kind:r.kind || ''}, {content_name:r.name || ''});
     window.open(planWaUrl(r), '_blank', 'noopener');
   }
   var INDOOR_TYPES = ['Indoor play area', 'Trampoline park', 'Arcade & games', 'Bowling', 'Escape room', 'Ice skating', 'Snow park', 'Laser tag', 'VR & gaming'];
@@ -5087,6 +5130,9 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     document.getElementById('vnName').textContent = r.name;
     var where = [r.place, r.area, r.region].filter(Boolean).join(', ');
     var rt = document.getElementById('vnRating'), rtTxt = vnRatingText(r); rt.hidden = !rtTxt; rt.innerHTML = rtTxt;
+    var dealEl = document.getElementById('vnDeal'), dealOn = isPartner(r) && planBook(r) && r.plans.off > 0;
+    dealEl.hidden = !dealOn;
+    dealEl.innerHTML = dealOn ? '<b>' + Number(r.plans.off) + '% off play tickets on EazyPlay.</b> Book free, get confirmation on WhatsApp, pay at the venue.' : '';
     /* what's there: only what we actually know about the venue */
     var feats = [];
     [r.attractions, r.zones].forEach(function(list){ (list || []).forEach(function(x){ var n = Array.isArray(x) ? x[0] : x; if(n && feats.indexOf(n) === -1) feats.push(n); }); });
@@ -5162,7 +5208,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     else if(r.planOnly){ var plo = planOk(r) ? planMin(r.plans) : 0;
       price.textContent = r.price || (plo ? 'From ' + inr(plo) : 'Price on request'); sub.textContent = 'You pay at the venue'; btn.textContent = planLabel(r);
       payNote = (r.price ? kzEsc(r.price) + ' (the venue’s own price' + (planOk(r) ? '; see the Prices tab for every option' : '') + '). ' : plo ? 'Prices start at ' + inr(plo) + ' (the venue’s own price; see the Prices tab). ' : '') + 'You pay the venue directly when you get there.'; }
-    else if(planBook(r)){ var pwd = planMin(r.plans, 'wd'), pwe = planMin(r.plans, 'we'); price.textContent = 'From ' + inr(realPrice(r)); sub.textContent = 'per child \u00b7 weekday & weekend prices'; btn.textContent = 'Book now';
+    else if(planBook(r)){ var pwd = planMin(r.plans, 'wd'), pwe = planMin(r.plans, 'we'); price.textContent = 'From ' + inr(realPrice(r)); sub.textContent = 'per child'; btn.textContent = 'Book now';
       payNote = (pwd ? 'Weekday tickets start at ' + inr(pwd) : '') + (pwd && pwe ? ' and weekend tickets at ' + inr(pwe) : pwe ? 'Weekend tickets start at ' + inr(pwe) : '') + ' per child. Pick your ticket when you book' + (PAY_ONLINE ? '; you pay by UPI' : ' and pay at the venue on the day') + '. See the Prices & timings tab for every option.'; }
     else if(realBookable(r)){ price.textContent = inr(realPrice(r)) + ' onwards'; sub.textContent = 'per ticket'; btn.textContent = 'Book now'; payNote = 'Tickets start at ' + inr(realPrice(r)) + ' per child. ' + (PAY_ONLINE ? 'You pay the full amount by UPI when you book.' : 'Nothing to pay online: you pay at the venue on the day.'); }
     else if(realAdvance(r)){ price.textContent = inr(realAdvance(r)) + ' advance'; sub.textContent = 'Holds your slot \u00b7 comes off the final price'; btn.textContent = 'Book now';
@@ -5284,6 +5330,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
   }
   function renderHero(){
     fx.items = fxItems(); fx.i = 0;
+    document.getElementById('introCity').textContent = tpCity() === 'all' ? 'Delhi-NCR' : tpCity();
     var track = document.getElementById('fxTrack');
     track.innerHTML = fx.items.length ? fx.items.map(function(it, n){
       return '<article class="fx-slide" aria-roledescription="slide" aria-label="' + (n + 1) + ' of ' + fx.items.length + '">' +
@@ -5330,7 +5377,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-real-more]'); if(!b) return;
     var k = b.getAttribute('data-real-more');
-    REAL.shown[k] = (REAL.shown[k] || 12) + 12;
+    REAL.shown[k] = (REAL.shown[k] || firstCards()) + 12;
     REAL_RENDER[k]();
   });
   /* venues built into the page (PLACES_SNAPSHOT), so visitors without a claude.ai session or on another host see them;
@@ -5438,6 +5485,14 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
   function openVenueFromHash(){ var m = /^#v=([\w-]+)$/.exec(location.hash); if(!m) return; var r = REAL.rows.find(function(x){ return x.id === m[1]; }); if(r) openVenue(r); }
   openVenueFromHash();
   window.addEventListener('hashchange', openVenueFromHash);
+  /* tapping a venue link again after closing the venue: the # in the address hasn't changed, so open it here */
+  document.addEventListener('click', function(e){ var a = e.target.closest('a[href^="#v="]'); if(a && a.getAttribute('href') === location.hash){ e.preventDefault(); openVenueFromHash(); } });
+  /* links for ads: eazyplay.in/?deal=giggle-garden opens that venue with its offer and Book now on screen */
+  var DEAL_LINKS = {'giggle-garden':'noida-play-19', 'play-town':'noida-play-55'};
+  (function(){
+    var m = /[?&]deal=([\w-]+)/.exec(location.search), vid = m && DEAL_LINKS[m[1].toLowerCase()];
+    var r = vid && REAL.rows.find(function(x){ return x.id === vid; }); if(r) openVenue(r);
+  })();
   (async function(){
     var db = null;
     try{ db = window.claude && window.claude.use ? await window.claude.use('db') : null; }catch(err){ db = null; }
@@ -6197,9 +6252,31 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     }
     return out;
   }
+  /* time slots that fit the venue's own opening hours: the first starts when it opens, and play slots leave room for its
+     longest ticket before it closes. A party row without hours uses the same venue's play-area hours. */
+  function hoursSlots(item){
+    var r = REAL.rows.find(function(x){ return x.id === item.id; }); if(!r) return null;
+    var src = r;
+    if(!(r.plans && (r.plans.hours || []).length) && r.kind === 'party') src = REAL.rows.find(function(x){ return x.kind === 'play' && isPartner(x) && x.region === r.region && x.area === r.area && x.name.indexOf(r.name) === 0; }) || r;
+    var from = 0, to = 24, got = false;
+    ((src.plans && src.plans.hours) || []).forEach(function(h){
+      var t = String(h.time).split(/\s*[\u2013-]\s*/); if(/closed/i.test(h.time) || t.length !== 2 || !/\d/.test(t[0]) || !/\d/.test(t[1])) return;
+      var a = slotStartHour(t[0]), b = slotStartHour(t[1]); if(b <= a) b = 24;
+      from = Math.max(from, a); to = Math.min(to, b); got = true;
+    });
+    if(!got) return null;
+    var name = function(x){ var h = Math.floor(x), m = Math.round((x - h) * 60); return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h % 24 < 12 ? ' AM' : ' PM'); };
+    var out = [], x;
+    if(r.kind === 'party'){ for(x = from; x + 3 <= to; x += 3) out.push(name(x) + ' \u2013 ' + name(x + 3)); return out.length ? out : null; }
+    var longest = 1;
+    ((r.plans && r.plans.options) || []).forEach(function(o){ var m = /([\d.]+)\s*(hour|hr|min)/i.exec(o.label || ''); if(m) longest = Math.max(longest, Number(m[1]) / (/min/i.test(m[2]) ? 60 : 1)); });
+    for(x = from; x + longest <= to; x += 1) out.push(name(x));
+    return out.length ? out : null;
+  }
   function liveSlotNames(type, item){
     var av = type === 'venue' && AVAIL[item.id];
     if(av && av.slots && av.slots.length) return av.slots;
+    var hs = type === 'venue' && item.kind !== 'movie' && hoursSlots(item); if(hs) return hs;
     if(type === 'movie') return item.showtimes;
     if(type === 'event') return ['10 AM – 12 PM', '12 – 2 PM', '2 – 4 PM', '4 – 6 PM'];
     if(type === 'camp') return ['Full batch · ' + item.hours];
@@ -6772,6 +6849,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
     var booking = pendingBooking;
     closeBookingFormModal();
     sendBookingToSheet(booking.type, booking.item, booker);
+    epTrack('booking_request', 'Lead', {venue_id:booking.item.id || '', venue_name:booking.item.name || ''}, {content_name:booking.item.name || ''}, booker.ref);
     openBookingModal(booking.type, booking.item, booker);
   });
 
@@ -7755,7 +7833,7 @@ window.PLACES_SNAPSHOT = [{"about":"BoulderBox in Vasant Kunj (Delhi) is an indo
         '<span class="av-tag' + (AVAIL[r.id] ? ' on' : '') + '">' + (AVAIL[r.id] ? 'Set' : 'Not set') + '</span></button>';
     }).join('') : '<div class="av-empty">' + (REAL.rows.length ? 'No venues match.' : 'Loading venues…') + '</div>';
   }
-  function avDefaultSlots(r){ return liveSlotNames('venue', {kind:r.kind, id:'__none__'}).slice(); }
+  function avDefaultSlots(r){ return (hoursSlots(r) || liveSlotNames('venue', {kind:r.kind, id:'__none__'})).slice(); }
   function avIsoDays(){
     var out = [];
     for(var i = 0; i < AV_DAYS; i++){ var d = new Date(); d.setDate(d.getDate() + i); out.push(isoDay(d)); }
